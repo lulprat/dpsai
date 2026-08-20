@@ -8,11 +8,13 @@ from fastapi import (
     UploadFile,
     File,
     Form,
-    HTTPException
+    HTTPException,
 )
+
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
 from pydantic import BaseModel
 from pypdf import PdfReader
 from huggingface_hub import InferenceClient
@@ -43,11 +45,11 @@ IMAGE_MODEL = os.getenv(
 if not HF_TOKEN:
     raise RuntimeError(
         "HF_TOKEN is not set. "
-        "Set your Hugging Face token before starting the server."
+        "Add HF_TOKEN to Render Environment Variables."
     )
 
 
-# Hugging Face models run remotely.
+# Hugging Face runs the models remotely.
 client = InferenceClient(
     api_key=HF_TOKEN,
     provider="auto"
@@ -59,12 +61,12 @@ client = InferenceClient(
 # =========================================================
 
 DATA_DIR = Path("data")
-BOOK_DIR = DATA_DIR / "textbooks"
+BOOKS_DIR = DATA_DIR / "textbooks"
 GENERATED_DIR = DATA_DIR / "generated"
 INDEX_FILE = DATA_DIR / "index.json"
 
 DATA_DIR.mkdir(exist_ok=True)
-BOOK_DIR.mkdir(exist_ok=True)
+BOOKS_DIR.mkdir(exist_ok=True)
 GENERATED_DIR.mkdir(exist_ok=True)
 
 if not INDEX_FILE.exists():
@@ -78,10 +80,21 @@ if not INDEX_FILE.exists():
 app = FastAPI(title="TextbookAI")
 
 
+# =========================================================
+# CORS
+# =========================================================
+#
+# This allows your Netlify frontend to communicate with
+# your Render backend.
+#
+# allow_credentials=False is intentional when using "*".
+# Later, you can restrict this to your exact Netlify URL.
+# =========================================================
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -103,6 +116,7 @@ if STATIC_DIR.exists():
     )
 
 
+# Generated images
 app.mount(
     "/generated",
     StaticFiles(directory=str(GENERATED_DIR)),
@@ -174,13 +188,13 @@ def save_index(data):
 
 
 # =========================================================
-# TEXT CHUNKING
+# TEXTBOOK CHUNKING
 # =========================================================
 
 def make_chunks(
-    text,
-    size=900,
-    overlap=120
+    text: str,
+    size: int = 900,
+    overlap: int = 120
 ):
 
     text = " ".join(text.split())
@@ -220,12 +234,10 @@ def embedding(text):
         model=EMBED_MODEL
     )
 
-    # Convert numpy-like output to Python lists
     if hasattr(result, "tolist"):
         result = result.tolist()
 
-    # Some models may return token-level embeddings:
-    # [[...], [...], [...]]
+    # Handle token-level embeddings.
     if (
         isinstance(result, list)
         and result
@@ -260,8 +272,8 @@ def similarity(a, b):
     ) ** 0.5
 
     norm_b = sum(
-        x * x
-        for x in b
+        y * y
+        for y in b
     ) ** 0.5
 
     if norm_a == 0 or norm_b == 0:
@@ -391,8 +403,8 @@ Answer the user's question clearly and accurately.
 
 You may use your general knowledge.
 
-Do not pretend that the answer came from
-the student's textbook.
+Do not claim that the answer came from
+the student's school textbook.
 """
         )
 
@@ -425,7 +437,6 @@ the student's textbook.
     )
 
 
-    # No textbook content
     if not results:
 
         return {
@@ -438,7 +449,7 @@ the student's textbook.
         }
 
 
-    # Reject weak retrieval
+    # Reject weak textbook matches.
     if results[0]["score"] < 0.35:
 
         return {
@@ -452,7 +463,7 @@ the student's textbook.
 
 
     # =====================================================
-    # BUILD TEXTBOOK CONTEXT
+    # BUILD CONTEXT
     # =====================================================
 
     context = "\n\n".join(
@@ -491,7 +502,7 @@ Do NOT use:
 - memory
 - outside sources
 - other textbooks
-- facts not present in the passages
+- information not present in the passages
 
 Do NOT invent:
 
@@ -507,8 +518,8 @@ information, reply exactly:
 
 I couldn't find enough information in the approved textbook.
 
-Keep the response appropriate for the
-student's class level.
+Keep the response suitable for the student's
+class level.
 
 TEXTBOOK PASSAGES:
 
@@ -611,7 +622,7 @@ def generate_image(request: ImageRequest):
         raise HTTPException(
             status_code=500,
             detail=(
-                "Image generation failed. "
+                "Image generation failed: "
                 f"{error}"
             )
         )
@@ -680,17 +691,17 @@ async def upload_textbook(
 
 
     filepath = (
-        BOOK_DIR / filename
+        BOOKS_DIR / filename
     )
 
 
-    # Save PDF
+    # Save PDF.
     contents = await file.read()
 
     filepath.write_bytes(contents)
 
 
-    # Read PDF
+    # Read PDF.
     try:
 
         pdf = PdfReader(
@@ -712,7 +723,9 @@ async def upload_textbook(
     index = load_index()
 
 
-    # Remove old copy
+    # Replace an older upload
+    # with the same filename.
+
     index = [
         item
         for item in index
@@ -724,7 +737,7 @@ async def upload_textbook(
 
 
     # =====================================================
-    # PROCESS EACH PAGE
+    # PROCESS EVERY PAGE
     # =====================================================
 
     for page_number, page in enumerate(
@@ -734,13 +747,12 @@ async def upload_textbook(
 
         text = page.extract_text() or ""
 
+
         for chunk in make_chunks(text):
 
             try:
 
-                vector = embedding(
-                    chunk
-                )
+                vector = embedding(chunk)
 
             except Exception as error:
 
@@ -753,18 +765,28 @@ async def upload_textbook(
                     status_code=500,
                     detail=(
                         "Hugging Face could not "
-                        "create embeddings."
+                        "create textbook embeddings."
                     )
                 )
 
 
             index.append({
+
                 "file": filename,
+
                 "page": page_number,
-                "class_name": str(class_name),
-                "subject": subject,
-                "text": chunk,
-                "embedding": vector
+
+                "class_name":
+                    str(class_name),
+
+                "subject":
+                    subject,
+
+                "text":
+                    chunk,
+
+                "embedding":
+                    vector
             })
 
 
@@ -775,12 +797,23 @@ async def upload_textbook(
 
 
     return {
+
         "success": True,
-        "filename": filename,
-        "pages": len(pdf.pages),
-        "chunks": chunks_added,
-        "class_name": class_name,
-        "subject": subject
+
+        "filename":
+            filename,
+
+        "pages":
+            len(pdf.pages),
+
+        "chunks":
+            chunks_added,
+
+        "class_name":
+            class_name,
+
+        "subject":
+            subject
     }
 
 
@@ -792,10 +825,18 @@ async def upload_textbook(
 def health():
 
     return {
-        "status": "ok",
-        "chat_model": CHAT_MODEL,
-        "embedding_model": EMBED_MODEL,
-        "image_model": IMAGE_MODEL
+
+        "status":
+            "ok",
+
+        "chat_model":
+            CHAT_MODEL,
+
+        "embedding_model":
+            EMBED_MODEL,
+
+        "image_model":
+            IMAGE_MODEL
     }
 
 
@@ -803,15 +844,11 @@ def health():
 # START SERVER
 # =========================================================
 #
-# IMPORTANT:
-# reload=False avoids the Windows multiprocessing
-# reload problem you were seeing.
+# For Render, use:
 #
-# If you want automatic reload later, run:
+# uvicorn main:app --host 0.0.0.0 --port $PORT
 #
-# uvicorn main:app --reload
-#
-# from the terminal instead.
+# If running locally with "python main.py", this also works.
 # =========================================================
 
 if __name__ == "__main__":
@@ -820,7 +857,7 @@ if __name__ == "__main__":
 
     uvicorn.run(
         "main:app",
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=8000,
         reload=False
     )
