@@ -28,7 +28,7 @@ HF_TOKEN = os.getenv("HF_TOKEN")
 
 CHAT_MODEL = os.getenv(
     "HF_MODEL",
-    "Qwen/Qwen2.5-7B-Instruct-1M"
+    "Qwen/Qwen2.5-7B-Instruct"
 )
 
 EMBED_MODEL = os.getenv(
@@ -45,7 +45,7 @@ IMAGE_MODEL = os.getenv(
 if not HF_TOKEN:
     raise RuntimeError(
         "HF_TOKEN is not set. "
-        "Add HF_TOKEN to Render Environment Variables."
+        "Add HF_TOKEN to your Render Environment Variables."
     )
 
 
@@ -55,7 +55,7 @@ if not HF_TOKEN:
 
 client = InferenceClient(
     api_key=HF_TOKEN,
-    provider="auto"
+    provider="together"
 )
 
 
@@ -213,9 +213,7 @@ def make_chunks(
     overlap: int = 120,
 ):
 
-    text = " ".join(
-        text.split()
-    )
+    text = " ".join(text.split())
 
     if not text:
         return []
@@ -228,9 +226,7 @@ def make_chunks(
 
         end = start + size
 
-        chunk = text[
-            start:end
-        ].strip()
+        chunk = text[start:end].strip()
 
         if chunk:
             chunks.append(chunk)
@@ -249,10 +245,27 @@ def make_chunks(
 
 def embedding(text):
 
-    result = client.feature_extraction(
-        text,
-        model=EMBED_MODEL,
-    )
+    try:
+
+        result = client.feature_extraction(
+            text,
+            model=EMBED_MODEL,
+        )
+
+    except Exception as error:
+
+        print(
+            "EMBEDDING ERROR:",
+            repr(error)
+        )
+
+        raise HTTPException(
+            status_code=502,
+            detail=(
+                "Hugging Face embedding request failed: "
+                + str(error)
+            ),
+        )
 
     if hasattr(result, "tolist"):
         result = result.tolist()
@@ -336,6 +349,7 @@ def search_textbook(
         if str(
             item.get("class_name")
         ) != str(class_name):
+
             continue
 
         if (
@@ -345,6 +359,7 @@ def search_textbook(
             ).lower()
             != subject.lower()
         ):
+
             continue
 
         score = similarity(
@@ -384,13 +399,11 @@ def generate_text(
                 messages=[
                     {
                         "role": "system",
-                        "content":
-                            system_prompt,
+                        "content": system_prompt,
                     },
                     {
                         "role": "user",
-                        "content":
-                            question,
+                        "content": question,
                     },
                 ],
                 temperature=0.2,
@@ -750,9 +763,7 @@ def generate_image(
 )
 def download_image(filename: str):
 
-    filename = Path(
-        filename
-    ).name
+    filename = Path(filename).name
 
     filepath = (
         GENERATED_DIR / filename
@@ -961,6 +972,7 @@ def health():
         "chat_model": CHAT_MODEL,
         "embedding_model": EMBED_MODEL,
         "image_model": IMAGE_MODEL,
+        "provider": "together",
     }
 
 
