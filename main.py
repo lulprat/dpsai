@@ -45,12 +45,14 @@ IMAGE_MODEL = os.getenv(
 if not HF_TOKEN:
     raise RuntimeError(
         "HF_TOKEN is not set. "
-        "Add HF_TOKEN to your Render Environment Variables."
+        "Add HF_TOKEN to Render Environment Variables."
     )
 
 
-# Hugging Face hosts the models remotely.
-# provider="auto" chooses an available provider.
+# =========================================================
+# HUGGING FACE
+# =========================================================
+
 client = InferenceClient(
     api_key=HF_TOKEN,
     provider="auto"
@@ -95,11 +97,7 @@ app.add_middleware(
 
 
 # =========================================================
-# GLOBAL JSON ERROR HANDLER
-# =========================================================
-#
-# This makes sure the frontend receives JSON even when
-# something goes wrong instead of an empty/non-JSON response.
+# ERROR HANDLER
 # =========================================================
 
 @app.exception_handler(Exception)
@@ -117,12 +115,11 @@ async def global_exception_handler(request, exc):
 
 
 # =========================================================
-# FRONTEND / GENERATED FILES
+# FRONTEND / STATIC FILES
 # =========================================================
 
 STATIC_DIR = Path("static")
 ROOT_INDEX = Path("index.html")
-
 
 if STATIC_DIR.exists():
     app.mount(
@@ -130,7 +127,6 @@ if STATIC_DIR.exists():
         StaticFiles(directory=str(STATIC_DIR)),
         name="static",
     )
-
 
 app.mount(
     "/generated",
@@ -174,7 +170,7 @@ class ImageRequest(BaseModel):
 
 
 # =========================================================
-# INDEX HELPERS
+# INDEX
 # =========================================================
 
 def load_index():
@@ -208,7 +204,7 @@ def save_index(data):
 
 
 # =========================================================
-# TEXT CHUNKING
+# CHUNK TEXT
 # =========================================================
 
 def make_chunks(
@@ -261,7 +257,6 @@ def embedding(text):
     if hasattr(result, "tolist"):
         result = result.tolist()
 
-    # Handle token-level embeddings.
     if (
         isinstance(result, list)
         and result
@@ -291,12 +286,18 @@ def similarity(a, b):
     )
 
     norm_a = (
-        sum(x * x for x in a)
+        sum(
+            x * x
+            for x in a
+        )
         ** 0.5
     )
 
     norm_b = (
-        sum(y * y for y in b)
+        sum(
+            y * y
+            for y in b
+        )
         ** 0.5
     )
 
@@ -348,7 +349,7 @@ def search_textbook(
 
         score = similarity(
             query_vector,
-            item["embedding"],
+            item["embedding"]
         )
 
         results.append({
@@ -367,7 +368,7 @@ def search_textbook(
 
 
 # =========================================================
-# TEXT GENERATION
+# CHAT AI
 # =========================================================
 
 def generate_text(
@@ -425,15 +426,15 @@ def generate_text(
     except Exception as error:
 
         print(
-            "HF RESPONSE PARSE ERROR:",
+            "HF RESPONSE ERROR:",
             repr(error),
         )
 
         raise HTTPException(
             status_code=502,
             detail=(
-                "Hugging Face returned an "
-                "unexpected response."
+                "Hugging Face returned "
+                "an unexpected response."
             ),
         )
 
@@ -468,7 +469,6 @@ def ask(request: AskRequest):
             detail="Question cannot be empty.",
         )
 
-
     mode = (
         request.mode
         .lower()
@@ -477,7 +477,7 @@ def ask(request: AskRequest):
 
 
     # =====================================================
-    # GENERAL
+    # GENERAL MODE
     # =====================================================
 
     if mode == "general":
@@ -493,7 +493,7 @@ school level.
 
 You may use your general knowledge.
 
-Do not claim that information came
+Do not claim that the answer came
 from a school textbook.
 """,
         )
@@ -506,7 +506,7 @@ from a school textbook.
 
 
     # =====================================================
-    # TEXTBOOK
+    # TEXTBOOK MODE
     # =====================================================
 
     if mode != "textbook":
@@ -532,13 +532,13 @@ from a school textbook.
 
         print(
             "TEXTBOOK SEARCH ERROR:",
-            repr(error),
+            repr(error)
         )
 
         raise HTTPException(
             status_code=500,
             detail=(
-                "Could not search the textbook: "
+                "Could not search textbook: "
                 + str(error)
             ),
         )
@@ -567,10 +567,6 @@ from a school textbook.
             "sources": [],
         }
 
-
-    # =====================================================
-    # CONTEXT
-    # =====================================================
 
     context = "\n\n".join(
         f"""
@@ -620,7 +616,7 @@ information, reply exactly:
 
 I couldn't find enough information in the approved textbook.
 
-Keep the answer appropriate for the
+Keep the response appropriate for the
 student's class level.
 
 TEXTBOOK PASSAGES:
@@ -634,10 +630,6 @@ TEXTBOOK PASSAGES:
         system_prompt,
     )
 
-
-    # =====================================================
-    # SOURCES
-    # =====================================================
 
     sources = []
 
@@ -698,7 +690,7 @@ def generate_image(
 
         print(
             "IMAGE GENERATION ERROR:",
-            repr(error),
+            repr(error)
         )
 
         raise HTTPException(
@@ -727,14 +719,13 @@ def generate_image(
 
         print(
             "IMAGE SAVE ERROR:",
-            repr(error),
+            repr(error)
         )
 
         raise HTTPException(
             status_code=500,
             detail=(
-                "The image was generated but "
-                "could not be saved: "
+                "Image could not be saved: "
                 + str(error)
             ),
         )
@@ -757,9 +748,7 @@ def generate_image(
 @app.get(
     "/api/download/{filename}"
 )
-def download_image(
-    filename: str
-):
+def download_image(filename: str):
 
     filename = Path(
         filename
@@ -786,7 +775,7 @@ def download_image(
 
 
 # =========================================================
-# UPLOAD TEXTBOOK
+# TEXTBOOK UPLOAD
 # =========================================================
 
 @app.post("/api/upload-textbook")
@@ -815,10 +804,7 @@ async def upload_textbook(
 
         raise HTTPException(
             status_code=400,
-            detail=(
-                "Only PDF textbooks "
-                "are supported."
-            ),
+            detail="Only PDF files are supported.",
         )
 
 
@@ -865,7 +851,7 @@ async def upload_textbook(
         raise HTTPException(
             status_code=400,
             detail=(
-                "Could not read the PDF: "
+                "Could not read PDF: "
                 + str(error)
             ),
         )
@@ -874,7 +860,8 @@ async def upload_textbook(
     index = load_index()
 
 
-    # Remove old copy of same file.
+    # Remove old copy of same filename.
+
     index = [
         item
         for item in index
@@ -886,7 +873,7 @@ async def upload_textbook(
 
 
     # =====================================================
-    # PROCESS PDF
+    # INDEX PDF
     # =====================================================
 
     for page_number, page in enumerate(
@@ -912,7 +899,7 @@ async def upload_textbook(
 
                 print(
                     "EMBEDDING ERROR:",
-                    repr(error),
+                    repr(error)
                 )
 
                 raise HTTPException(
@@ -978,7 +965,7 @@ def health():
 
 
 # =========================================================
-# START LOCAL SERVER
+# START SERVER
 # =========================================================
 
 if __name__ == "__main__":
