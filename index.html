@@ -1,21 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="color-scheme"
+        content="dark"
+    >
+
     <title>TextbookAI</title>
 
     <style>
         :root {
             --bg: #0f0f0f;
             --bar: #1f1f1f;
-            --bar-hover: #232323;
+            --bar-hover: #252525;
             --menu: #242424;
-            --text: #e8eaed;
-            --muted: #a8a8a8;
-            --border: rgba(255,255,255,.07);
+            --text: #e8e8e8;
+            --muted: #999999;
+            --border: rgba(255,255,255,.08);
             --blue: #4285f4;
+            --purple: #b56cff;
         }
 
         * {
@@ -34,10 +45,10 @@
 
             background:
                 radial-gradient(
-                    ellipse 38% 31% at 50% 48%,
-                    rgba(37, 59, 154, .42) 0%,
-                    rgba(31, 47, 124, .19) 28%,
-                    rgba(15, 15, 15, 0) 73%
+                    ellipse 40% 35% at 50% 45%,
+                    rgba(37,59,154,.40) 0%,
+                    rgba(31,47,124,.18) 30%,
+                    rgba(15,15,15,0) 73%
                 ),
                 var(--bg);
 
@@ -77,7 +88,7 @@
         }
 
         /* =====================================================
-           CHAT AREA
+           CHAT
         ===================================================== */
 
         .chat-area {
@@ -110,13 +121,11 @@
             top: 47%;
             left: 50%;
 
-            transform: translate(-50%, -50%);
+            transform:
+                translate(-50%, -50%);
 
-            width: min(720px, calc(100vw - 28px));
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            width:
+                min(720px, calc(100vw - 28px));
 
             text-align: center;
         }
@@ -126,17 +135,19 @@
         }
 
         .title {
-            margin: 0 0 34px;
+            margin: 0;
 
             color: #e7e7e7;
 
-            font-size: clamp(32px, 3vw, 42px);
+            font-size:
+                clamp(32px, 3vw, 42px);
 
             font-weight: 400;
 
             line-height: 1.1;
 
-            letter-spacing: -0.035em;
+            letter-spacing:
+                -0.035em;
         }
 
         /* =====================================================
@@ -172,86 +183,46 @@
         .user-bubble {
             max-width: 75%;
 
-            padding: 11px 15px;
+            padding:
+                11px 15px;
 
-            border-radius: 18px;
+            border-radius:
+                18px;
 
-            background: #2c2c2c;
+            background:
+                #2c2c2c;
 
-            color: #efefef;
+            color:
+                #efefef;
 
-            font-size: 14px;
+            font-size:
+                14px;
 
-            line-height: 1.5;
+            line-height:
+                1.5;
 
-            white-space: pre-wrap;
+            white-space:
+                pre-wrap;
         }
 
         .assistant-message {
             color: #e6e6e6;
 
-            font-size: 14px;
+            font-size:
+                14px;
 
-            line-height: 1.75;
+            line-height:
+                1.75;
         }
 
         .assistant-text {
-            white-space: pre-wrap;
+            white-space:
+                pre-wrap;
         }
 
         .thinking {
-            color: #858585;
-        }
-
-        /* =====================================================
-           GENERATED IMAGE
-        ===================================================== */
-
-        .generated-image-wrap {
-            margin-top: 4px;
-            width: min(560px, 100%);
-        }
-
-        .generated-image {
-            display: block;
-
-            width: 100%;
-            height: auto;
-
-            border-radius: 16px;
-
-            border: 1px solid rgba(255,255,255,.08);
-
-            background: #181818;
-
-            box-shadow:
-                0 12px 35px rgba(0,0,0,.28);
-        }
-
-        .download-image {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-
-            margin-top: 11px;
-
-            padding: 8px 12px;
-
-            border-radius: 9px;
-
-            background: #292929;
-
-            color: #d7d7d7;
-
-            font-size: 12px;
-
-            text-decoration: none;
-
-            border: 1px solid rgba(255,255,255,.07);
-        }
-
-        .download-image:hover {
-            background: #343434;
+            color:
+                #858585;
         }
 
         /* =====================================================
@@ -259,29 +230,115 @@
         ===================================================== */
 
         .sources {
-            margin-top: 12px;
+            margin-top:
+                12px;
 
-            padding: 10px 13px;
+            padding:
+                10px 13px;
 
-            border-left: 2px solid #555;
+            border-left:
+                2px solid #555;
 
-            border-radius: 0 9px 9px 0;
+            border-radius:
+                0 9px 9px 0;
 
-            background: #1a1a1a;
+            background:
+                #1a1a1a;
 
-            color: #979797;
+            color:
+                #979797;
 
-            font-size: 11px;
+            font-size:
+                11px;
 
-            line-height: 1.6;
+            line-height:
+                1.6;
         }
 
         .sources-title {
-            color: #d1d1d1;
+            color:
+                #d1d1d1;
 
-            font-weight: 600;
+            font-weight:
+                600;
 
-            margin-bottom: 2px;
+            margin-bottom:
+                2px;
+        }
+
+        /* =====================================================
+           GENERATED IMAGE
+        ===================================================== */
+
+        .generated-image-wrap {
+            width:
+                min(560px, 100%);
+        }
+
+        .generated-image {
+            display:
+                block;
+
+            width:
+                100%;
+
+            height:
+                auto;
+
+            border-radius:
+                16px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.08);
+
+            background:
+                #181818;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0,0,0,.28);
+        }
+
+        .download-image {
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                7px;
+
+            margin-top:
+                11px;
+
+            padding:
+                8px 12px;
+
+            border-radius:
+                9px;
+
+            background:
+                #292929;
+
+            color:
+                #d7d7d7;
+
+            font-size:
+                12px;
+
+            text-decoration:
+                none;
+
+            border:
+                1px solid
+                rgba(255,255,255,.07);
+        }
+
+        .download-image:hover {
+            background:
+                #343434;
         }
 
         /* =====================================================
@@ -312,47 +369,60 @@
         }
 
         .composer-wrap {
-            position: relative;
+            position:
+                relative;
 
-            width: min(620px, 100%);
+            width:
+                min(680px, 100%);
 
-            margin: 0 auto;
+            margin:
+                0 auto;
         }
 
         .composer {
-            width: 100%;
+            width:
+                100%;
 
-            min-height: 62px;
+            min-height:
+                62px;
 
             padding:
-                8px
-                10px
-                8px
-                9px;
+                8px 10px 8px 9px;
 
-            display: flex;
-            align-items: center;
+            display:
+                flex;
 
-            gap: 4px;
+            align-items:
+                center;
+
+            gap:
+                4px;
 
             border:
-                1px solid var(--border);
+                1px solid
+                var(--border);
 
-            border-radius: 32px;
+            border-radius:
+                32px;
 
             background:
                 rgba(31,31,31,.97);
 
             box-shadow:
-                0 16px 45px rgba(0,0,0,.36),
-                0 0 0 1px rgba(255,255,255,.012) inset;
+                0 16px 45px
+                rgba(0,0,0,.36),
+
+                0 0 0 1px
+                rgba(255,255,255,.012)
+                inset;
         }
 
         .composer:focus-within {
-            background: var(--bar-hover);
+            background:
+                var(--bar-hover);
 
             border-color:
-                rgba(255,255,255,.10);
+                rgba(255,255,255,.12);
         }
 
         /* =====================================================
@@ -363,22 +433,31 @@
         .mic,
         .send,
         .mode {
-            background: transparent;
+            background:
+                transparent;
         }
 
         .add {
-            width: 42px;
-            height: 42px;
+            width:
+                42px;
 
-            flex: 0 0 42px;
+            height:
+                42px;
 
-            border-radius: 50%;
+            flex:
+                0 0 42px;
 
-            color: #d7d7d7;
+            border-radius:
+                50%;
 
-            font-size: 26px;
+            color:
+                #d7d7d7;
 
-            font-weight: 300;
+            font-size:
+                26px;
+
+            font-weight:
+                300;
         }
 
         .add:hover,
@@ -389,32 +468,44 @@
         }
 
         .input-wrap {
-            flex: 1;
+            flex:
+                1;
 
-            min-width: 0;
+            min-width:
+                0;
         }
 
         .input {
-            width: 100%;
+            width:
+                100%;
 
-            border: 0;
-            outline: 0;
+            border:
+                0;
 
-            background: transparent;
+            outline:
+                0;
 
-            color: #e9e9e9;
+            background:
+                transparent;
 
-            padding: 8px 2px;
+            color:
+                #e9e9e9;
 
-            font-size: 15px;
+            padding:
+                8px 2px;
+
+            font-size:
+                15px;
         }
 
         .input::placeholder {
-            color: #a8a8a8;
+            color:
+                #a8a8a8;
         }
 
         .input:disabled {
-            opacity: .65;
+            opacity:
+                .65;
         }
 
         /* =====================================================
@@ -422,77 +513,119 @@
         ===================================================== */
 
         .mode {
-            height: 42px;
+            height:
+                42px;
 
-            padding: 0 9px;
+            padding:
+                0 9px;
 
-            display: inline-flex;
+            display:
+                inline-flex;
 
-            align-items: center;
+            align-items:
+                center;
 
-            gap: 7px;
+            gap:
+                7px;
 
-            border-radius: 13px;
+            border-radius:
+                13px;
 
-            color: #c1c1c1;
+            color:
+                #c1c1c1;
 
-            font-size: 13px;
+            font-size:
+                13px;
 
-            white-space: nowrap;
+            white-space:
+                nowrap;
         }
 
         .dot {
-            width: 7px;
-            height: 7px;
+            width:
+                7px;
 
-            border-radius: 50%;
+            height:
+                7px;
 
-            background: var(--blue);
+            border-radius:
+                50%;
+
+            background:
+                var(--blue);
 
             box-shadow:
-                0 0 8px rgba(66,133,244,.65);
+                0 0 8px
+                rgba(66,133,244,.65);
+        }
+
+        .dot.image-dot {
+            background:
+                var(--purple);
+
+            box-shadow:
+                0 0 8px
+                rgba(181,108,255,.6);
         }
 
         .chevron {
-            color: #969696;
+            color:
+                #969696;
 
-            font-size: 15px;
+            font-size:
+                15px;
         }
 
         /* =====================================================
-           MIC / SEND
+           MIC + SEND
         ===================================================== */
 
         .mic {
-            width: 38px;
-            height: 38px;
+            width:
+                38px;
 
-            flex: 0 0 38px;
+            height:
+                38px;
 
-            border-radius: 50%;
+            flex:
+                0 0 38px;
 
-            color: #c8c8c8;
+            border-radius:
+                50%;
 
-            font-size: 18px;
+            color:
+                #c8c8c8;
+
+            font-size:
+                18px;
         }
 
         .send {
-            width: 38px;
-            height: 38px;
+            width:
+                38px;
 
-            flex: 0 0 38px;
+            height:
+                38px;
 
-            border-radius: 50%;
+            flex:
+                0 0 38px;
 
-            background: #353535;
+            border-radius:
+                50%;
 
-            color: #dadada;
+            background:
+                #353535;
 
-            font-size: 19px;
+            color:
+                #dadada;
+
+            font-size:
+                19px;
         }
 
         .send:hover {
-            background: #414141;
+            background:
+                #454545;
         }
 
         /* =====================================================
@@ -501,205 +634,236 @@
 
         .mode-menu,
         .plus-menu {
-            position: absolute;
+            position:
+                absolute;
 
-            z-index: 50;
+            z-index:
+                50;
 
-            display: none;
+            display:
+                none;
 
-            background: var(--menu);
+            background:
+                var(--menu);
 
             border:
-                1px solid rgba(255,255,255,.08);
+                1px solid
+                rgba(255,255,255,.08);
 
             box-shadow:
-                0 14px 35px rgba(0,0,0,.45);
+                0 14px 35px
+                rgba(0,0,0,.45);
 
-            border-radius: 14px;
+            border-radius:
+                14px;
 
-            overflow: hidden;
+            overflow:
+                hidden;
 
-            padding: 5px;
+            padding:
+                5px;
         }
 
         .mode-menu.open,
         .plus-menu.open {
-            display: block;
+            display:
+                block;
         }
 
         .mode-menu {
-            right: 53px;
-            bottom: 69px;
+            right:
+                53px;
 
-            width: 175px;
+            bottom:
+                69px;
+
+            width:
+                185px;
         }
 
         .plus-menu {
-            left: 5px;
-            bottom: 69px;
+            left:
+                5px;
 
-            width: 220px;
+            bottom:
+                69px;
+
+            width:
+                225px;
         }
 
         .menu-item {
-            width: 100%;
+            width:
+                100%;
 
-            padding: 10px 11px;
+            padding:
+                10px 11px;
 
-            display: flex;
+            display:
+                flex;
 
-            align-items: center;
+            align-items:
+                center;
 
-            gap: 9px;
+            gap:
+                9px;
 
-            text-align: left;
+            text-align:
+                left;
 
-            border-radius: 9px;
+            border-radius:
+                9px;
 
-            background: transparent;
+            background:
+                transparent;
 
-            color: #e4e4e4;
+            color:
+                #e4e4e4;
 
-            font-size: 13px;
+            font-size:
+                13px;
         }
 
         .menu-item:hover {
-            background: #303030;
+            background:
+                #303030;
         }
 
         .menu-item strong {
-            display: block;
+            display:
+                block;
 
-            font-weight: 500;
+            font-weight:
+                500;
         }
 
         .menu-item small {
-            display: block;
+            display:
+                block;
 
-            margin-top: 2px;
+            margin-top:
+                2px;
 
-            color: #8f8f8f;
+            color:
+                #8f8f8f;
 
-            font-size: 10px;
+            font-size:
+                10px;
         }
 
         .menu-dot {
-            width: 7px;
-            height: 7px;
+            width:
+                7px;
 
-            flex: 0 0 7px;
+            height:
+                7px;
 
-            border-radius: 50%;
+            flex:
+                0 0 7px;
 
-            background: #8a8a8a;
+            border-radius:
+                50%;
+
+            background:
+                #8a8a8a;
         }
 
         .menu-dot.blue {
-            background: var(--blue);
+            background:
+                var(--blue);
 
             box-shadow:
-                0 0 8px rgba(66,133,244,.5);
+                0 0 8px
+                rgba(66,133,244,.5);
         }
 
         .menu-icon {
-            width: 20px;
-            min-width: 20px;
+            width:
+                21px;
 
-            text-align: center;
+            min-width:
+                21px;
 
-            font-size: 15px;
+            text-align:
+                center;
+
+            font-size:
+                15px;
         }
-
-        /* =====================================================
-           IMAGE MODE INDICATOR
-        ===================================================== */
-
-        .image-mode {
-            color: #d7d7d7;
-        }
-
-        .image-mode .dot {
-            background: #b56cff;
-
-            box-shadow:
-                0 0 8px rgba(181,108,255,.55);
-        }
-
-        /* =====================================================
-           FILE INPUT
-        ===================================================== */
 
         .file-input {
-            display: none;
+            display:
+                none;
         }
 
         /* =====================================================
            MOBILE
         ===================================================== */
 
-        @media (max-width: 650px) {
+        @media (max-width:650px) {
 
             .chat-area {
-                padding-left: 14px;
-                padding-right: 14px;
-            }
+                padding-left:
+                    14px;
 
-            .welcome {
-                top: 46%;
-
-                width:
-                    calc(100vw - 24px);
+                padding-right:
+                    14px;
             }
 
             .title {
-                margin-bottom: 25px;
+                font-size:
+                    30px;
 
-                font-size: 30px;
+                margin-bottom:
+                    25px;
             }
 
             .composer {
-                min-height: 58px;
+                min-height:
+                    58px;
 
-                border-radius: 29px;
+                border-radius:
+                    29px;
             }
 
-            .mode {
-                display: none;
-            }
-
+            .mode,
             .mic {
-                display: none;
+                display:
+                    none;
             }
 
             .input {
-                font-size: 14px;
-            }
-
-            .generated-image-wrap {
-                width: 100%;
+                font-size:
+                    14px;
             }
         }
 
-        @media (max-width: 400px) {
+        @media (max-width:400px) {
 
             .title {
-                font-size: 27px;
+                font-size:
+                    27px;
             }
 
             .add {
-                width: 38px;
+                width:
+                    38px;
 
-                flex-basis: 38px;
+                flex-basis:
+                    38px;
             }
 
             .send {
-                width: 35px;
+                width:
+                    35px;
 
-                flex-basis: 35px;
+                flex-basis:
+                    35px;
             }
         }
     </style>
 </head>
+
 
 <body>
 
@@ -751,15 +915,19 @@
                 id="chatForm"
             >
 
+                <!-- PLUS -->
+
                 <button
                     class="add"
                     id="addBtn"
                     type="button"
-                    aria-label="Open tools"
+                    aria-label="Tools"
                 >
                     +
                 </button>
 
+
+                <!-- INPUT -->
 
                 <div class="input-wrap">
 
@@ -767,7 +935,7 @@
                         class="input"
                         id="question"
                         type="text"
-                        placeholder="Ask TextbookAI"
+                        placeholder="Ask from your textbook"
                         autocomplete="off"
                     >
 
@@ -788,7 +956,9 @@
                         id="modeDot"
                     ></span>
 
-                    <span id="modeLabel">
+                    <span
+                        id="modeLabel"
+                    >
                         Textbook
                     </span>
 
@@ -805,7 +975,7 @@
                     class="mic"
                     id="micBtn"
                     type="button"
-                    aria-label="Voice input"
+                    aria-label="Voice"
                 >
                     ⌕
                 </button>
@@ -844,7 +1014,6 @@
                     ></span>
 
                     <span>
-
                         <strong>
                             Textbook
                         </strong>
@@ -852,7 +1021,6 @@
                         <small>
                             Only approved curriculum
                         </small>
-
                     </span>
 
                 </button>
@@ -869,7 +1037,6 @@
                     ></span>
 
                     <span>
-
                         <strong>
                             General
                         </strong>
@@ -877,7 +1044,6 @@
                         <small>
                             General AI knowledge
                         </small>
-
                     </span>
 
                 </button>
@@ -907,7 +1073,6 @@
                     </span>
 
                     <span>
-
                         <strong>
                             Generate image
                         </strong>
@@ -915,7 +1080,6 @@
                         <small>
                             Create an image with AI
                         </small>
-
                     </span>
 
                 </button>
@@ -934,7 +1098,6 @@
                     </span>
 
                     <span>
-
                         <strong>
                             Upload textbook
                         </strong>
@@ -942,7 +1105,6 @@
                         <small>
                             Add a PDF textbook
                         </small>
-
                     </span>
 
                 </button>
@@ -961,7 +1123,6 @@
                     </span>
 
                     <span>
-
                         <strong>
                             Textbook mode
                         </strong>
@@ -969,7 +1130,6 @@
                         <small>
                             Only use textbook sources
                         </small>
-
                     </span>
 
                 </button>
@@ -993,1056 +1153,957 @@
 
 <script>
 
-    /* ========================================================
-       ELEMENTS
-    ======================================================== */
+/* =========================================================
+   BACKEND
+   ========================================================= */
 
-    const chatArea =
-        document.getElementById("chatArea");
-
-    const chatContent =
-        document.getElementById("chatContent");
-
-    const welcome =
-        document.getElementById("welcome");
+const API_URL =
+    "https://dpshai.onrender.com";
 
 
-    const form =
-        document.getElementById("chatForm");
+/* =========================================================
+   ELEMENTS
+   ========================================================= */
 
-    const input =
-        document.getElementById("question");
+const chatArea =
+    document.getElementById("chatArea");
 
+const chatContent =
+    document.getElementById("chatContent");
 
-    const addBtn =
-        document.getElementById("addBtn");
+const welcome =
+    document.getElementById("welcome");
 
-    const plusMenu =
-        document.getElementById("plusMenu");
+const form =
+    document.getElementById("chatForm");
 
-    const generateImageBtn =
-        document.getElementById("generateImageBtn");
+const input =
+    document.getElementById("question");
 
-    const uploadBtn =
-        document.getElementById("uploadBtn");
+const addBtn =
+    document.getElementById("addBtn");
 
-    const focusBtn =
-        document.getElementById("focusBtn");
+const plusMenu =
+    document.getElementById("plusMenu");
 
-    const fileInput =
-        document.getElementById("fileInput");
-
-
-    const modeBtn =
-        document.getElementById("modeBtn");
-
-    const modeMenu =
-        document.getElementById("modeMenu");
-
-    const modeLabel =
-        document.getElementById("modeLabel");
-
-    const modeDot =
-        document.getElementById("modeDot");
-
-
-    /*
-       Normal modes:
-       textbook
-       general
-
-       Special composer action:
-       null
-       image
-    */
-
-    let currentMode = "textbook";
-
-    let currentAction = null;
-
-
-    /* ========================================================
-       MENUS
-    ======================================================== */
-
-    function closeMenus() {
-
-        plusMenu.classList.remove("open");
-
-        modeMenu.classList.remove("open");
-
-    }
-
-
-    addBtn.addEventListener(
-        "click",
-        function(event) {
-
-            event.stopPropagation();
-
-            modeMenu.classList.remove("open");
-
-            plusMenu.classList.toggle("open");
-
-        }
+const generateImageBtn =
+    document.getElementById(
+        "generateImageBtn"
     );
 
+const uploadBtn =
+    document.getElementById("uploadBtn");
 
-    modeBtn.addEventListener(
-        "click",
-        function(event) {
+const focusBtn =
+    document.getElementById("focusBtn");
 
-            event.stopPropagation();
+const fileInput =
+    document.getElementById("fileInput");
 
-            plusMenu.classList.remove("open");
+const modeBtn =
+    document.getElementById("modeBtn");
 
-            modeMenu.classList.toggle("open");
+const modeMenu =
+    document.getElementById("modeMenu");
 
-        }
+const modeLabel =
+    document.getElementById("modeLabel");
+
+const modeDot =
+    document.getElementById("modeDot");
+
+
+/* =========================================================
+   STATE
+   ========================================================= */
+
+let currentMode =
+    "textbook";
+
+let currentAction =
+    null;
+
+
+/*
+    currentMode:
+    textbook
+    general
+
+    currentAction:
+    null
+    image
+*/
+
+
+/* =========================================================
+   MENUS
+   ========================================================= */
+
+function closeMenus() {
+
+    plusMenu.classList.remove(
+        "open"
     );
 
-
-    plusMenu.addEventListener(
-        "click",
-        function(event) {
-
-            event.stopPropagation();
-
-        }
+    modeMenu.classList.remove(
+        "open"
     );
+}
 
 
-    modeMenu.addEventListener(
-        "click",
-        function(event) {
+addBtn.addEventListener(
+    "click",
+    function(event) {
 
-            event.stopPropagation();
+        event.stopPropagation();
 
-        }
-    );
-
-
-    document.addEventListener(
-        "click",
-        function() {
-
-            closeMenus();
-
-        }
-    );
-
-
-    /* ========================================================
-       NORMAL MODE
-    ======================================================== */
-
-    function setMode(mode) {
-
-        currentMode = mode;
-
-        currentAction = null;
-
-
-        input.classList.remove(
-            "image-mode"
+        modeMenu.classList.remove(
+            "open"
         );
 
-
-        if (mode === "textbook") {
-
-            modeLabel.textContent =
-                "Textbook";
-
-            modeDot.style.background =
-                "#4285f4";
-
-            modeDot.style.boxShadow =
-                "0 0 8px rgba(66,133,244,.65)";
-
-            input.placeholder =
-                "Ask from your textbook";
-
-        }
-
-        else {
-
-            modeLabel.textContent =
-                "General";
-
-            modeDot.style.background =
-                "#9b9b9b";
-
-            modeDot.style.boxShadow =
-                "none";
-
-            input.placeholder =
-                "Ask anything";
-
-        }
-
+        plusMenu.classList.toggle(
+            "open"
+        );
     }
+);
 
 
-    /* ========================================================
-       IMAGE ACTION
-    ======================================================== */
+modeBtn.addEventListener(
+    "click",
+    function(event) {
 
-    function setImageMode() {
+        event.stopPropagation();
 
-        currentAction = "image";
+        plusMenu.classList.remove(
+            "open"
+        );
+
+        modeMenu.classList.toggle(
+            "open"
+        );
+    }
+);
+
+
+plusMenu.addEventListener(
+    "click",
+    function(event) {
+
+        event.stopPropagation();
+    }
+);
+
+
+modeMenu.addEventListener(
+    "click",
+    function(event) {
+
+        event.stopPropagation();
+    }
+);
+
+
+document.addEventListener(
+    "click",
+    function() {
+
+        closeMenus();
+    }
+);
+
+
+/* =========================================================
+   NORMAL MODE
+   ========================================================= */
+
+function setMode(mode) {
+
+    currentMode =
+        mode;
+
+    currentAction =
+        null;
+
+
+    modeDot.classList.remove(
+        "image-dot"
+    );
+
+
+    if (
+        mode ===
+        "textbook"
+    ) {
 
         modeLabel.textContent =
-            "Image";
+            "Textbook";
 
         modeDot.style.background =
-            "#b56cff";
+            "#4285f4";
 
         modeDot.style.boxShadow =
-            "0 0 8px rgba(181,108,255,.55)";
+            "0 0 8px rgba(66,133,244,.65)";
 
         input.placeholder =
-            "Describe the image you want...";
+            "Ask from your textbook";
 
     }
 
+    else {
 
-    /* ========================================================
-       MODE MENU BUTTONS
-    ======================================================== */
+        modeLabel.textContent =
+            "General";
 
-    document
-        .querySelectorAll(
-            ".mode-menu [data-mode]"
-        )
-        .forEach(
-            function(button) {
+        modeDot.style.background =
+            "#9b9b9b";
 
-                button.addEventListener(
-                    "click",
-                    function() {
+        modeDot.style.boxShadow =
+            "none";
 
-                        setMode(
-                            button.dataset.mode
-                        );
-
-                        closeMenus();
-
-                        input.focus();
-
-                    }
-                );
-
-            }
-        );
+        input.placeholder =
+            "Ask anything";
+    }
+}
 
 
-    /* ========================================================
-       GENERATE IMAGE BUTTON
-    ======================================================== */
+/* =========================================================
+   IMAGE MODE
+   ========================================================= */
 
-    generateImageBtn.addEventListener(
-        "click",
-        function() {
+function setImageMode() {
 
-            setImageMode();
+    currentAction =
+        "image";
 
-            closeMenus();
+    modeLabel.textContent =
+        "Image";
 
-            input.focus();
-
-        }
+    modeDot.classList.add(
+        "image-dot"
     );
 
-
-    /* ========================================================
-       FORCE TEXTBOOK MODE
-    ======================================================== */
-
-    focusBtn.addEventListener(
-        "click",
-        function() {
-
-            setMode("textbook");
-
-            closeMenus();
-
-            input.focus();
-
-        }
-    );
-
-
-    /* ========================================================
-       UPLOAD TEXTBOOK
-    ======================================================== */
-
-    uploadBtn.addEventListener(
-        "click",
-        function() {
-
-            fileInput.click();
-
-        }
-    );
-
-
-    fileInput.addEventListener(
-        "change",
-        async function() {
-
-            if (!fileInput.files.length) {
-                return;
-            }
-
-
-            const file =
-                fileInput.files[0];
-
-
-            setMode("textbook");
-
-
-            input.disabled = true;
-
-            input.placeholder =
-                "Uploading textbook...";
-
-
-            const formData =
-                new FormData();
-
-
-            formData.append(
-                "file",
-                file
-            );
-
-
-            formData.append(
-                "class_name",
-                "7"
-            );
-
-
-            formData.append(
-                "subject",
-                "Science"
-            );
-
-
-            try {
-
-                const response =
-                    await fetch(
-                        "/api/upload-textbook",
-                        {
-                            method: "POST",
-                            body: formData
-                        }
-                    );
-
-
-                const data =
-                    await response.json();
-
-
-                if (!response.ok) {
-
-                    throw new Error(
-                        data.detail ||
-                        "Upload failed"
-                    );
-
-                }
-
-
-                input.value =
-                    "✓ Textbook uploaded";
-
-
-                setTimeout(
-                    function() {
-
-                        input.value = "";
-
-                        input.placeholder =
-                            "Ask from your textbook";
-
-                    },
-                    1800
-                );
-
-            }
-
-            catch(error) {
-
-                console.error(
-                    "Upload error:",
-                    error
-                );
-
-
-                input.value =
-                    "Upload failed";
-
-
-                setTimeout(
-                    function() {
-
-                        input.value = "";
-
-                    },
-                    2000
-                );
-
-            }
-
-            finally {
-
-                input.disabled = false;
-
-                closeMenus();
-
-                input.focus();
-
-            }
-
-        }
-    );
-
-
-    /* ========================================================
-       ADD USER MESSAGE
-    ======================================================== */
-
-    function addUserMessage(text) {
-
-        const message =
-            document.createElement("div");
-
-        message.className =
-            "message user-message";
-
-
-        const bubble =
-            document.createElement("div");
-
-        bubble.className =
-            "user-bubble";
-
-
-        bubble.textContent =
-            text;
-
-
-        message.appendChild(
-            bubble
-        );
-
-
-        chatContent.appendChild(
-            message
-        );
-
-
-        scrollToBottom();
-
-    }
-
-
-    /* ========================================================
-       ADD AI MESSAGE
-    ======================================================== */
-
-    function addAssistantMessage(
-        text,
-        sources = []
-    ) {
-
-        const message =
-            document.createElement("div");
-
-        message.className =
-            "message assistant-message";
-
-
-        const answer =
-            document.createElement("div");
-
-        answer.className =
-            "assistant-text";
-
-
-        answer.textContent =
-            text;
-
-
-        message.appendChild(
-            answer
-        );
-
-
-        /*
-           SOURCES
-        */
-
-        if (
-            sources &&
-            sources.length
-        ) {
-
-            const sourceBox =
-                document.createElement(
-                    "div"
-                );
-
-            sourceBox.className =
-                "sources";
-
-
-            const sourceTitle =
-                document.createElement(
-                    "div"
-                );
-
-            sourceTitle.className =
-                "sources-title";
-
-            sourceTitle.textContent =
-                "Textbook sources";
-
-
-            sourceBox.appendChild(
-                sourceTitle
-            );
-
-
-            sources.forEach(
-                function(source) {
-
-                    const line =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    let text =
-                        source.title ||
-                        "Approved textbook";
-
-
-                    if (source.page) {
-
-                        text +=
-                            " — page " +
-                            source.page;
-
-                    }
-
-
-                    line.textContent =
-                        text;
-
-
-                    sourceBox.appendChild(
-                        line
-                    );
-
-                }
-            );
-
-
-            message.appendChild(
-                sourceBox
-            );
-
-        }
-
-
-        chatContent.appendChild(
-            message
-        );
-
-
-        scrollToBottom();
-
-    }
-
-
-    /* ========================================================
-       ADD IMAGE MESSAGE
-    ======================================================== */
-
-    function addImageMessage(
-        imageUrl,
-        downloadUrl
-    ) {
-
-        const message =
-            document.createElement("div");
-
-        message.className =
-            "message assistant-message";
-
-
-        const wrapper =
-            document.createElement("div");
-
-        wrapper.className =
-            "generated-image-wrap";
-
-
-        /*
-           Generated image
-        */
-
-        const image =
-            document.createElement("img");
-
-        image.className =
-            "generated-image";
-
-        image.src =
-            imageUrl;
-
-        image.alt =
-            "AI generated image";
-
-        image.loading =
-            "lazy";
-
-
-        /*
-           Download button
-        */
-
-        const download =
-            document.createElement("a");
-
-        download.className =
-            "download-image";
-
-        download.href =
-            downloadUrl;
-
-        download.download =
-            "";
-
-
-        download.innerHTML =
-            "↓ Download image";
-
-
-        wrapper.appendChild(
-            image
-        );
-
-
-        wrapper.appendChild(
-            download
-        );
-
-
-        message.appendChild(
-            wrapper
-        );
-
-
-        chatContent.appendChild(
-            message
-        );
-
-
-        scrollToBottom();
-
-    }
-
-
-    /* ========================================================
-       THINKING MESSAGE
-    ======================================================== */
-
-    function addThinkingMessage(
-        text = "Thinking..."
-    ) {
-
-        const message =
-            document.createElement(
-                "div"
-            );
-
-        message.className =
-            "message assistant-message";
-
-
-        message.id =
-            "thinkingMessage";
-
-
-        const answer =
-            document.createElement(
-                "div"
-            );
-
-        answer.className =
-            "assistant-text thinking";
-
-
-        answer.textContent =
-            text;
-
-
-        message.appendChild(
-            answer
-        );
-
-
-        chatContent.appendChild(
-            message
-        );
-
-
-        scrollToBottom();
-
-    }
-
-
-    function removeThinkingMessage() {
-
-        const element =
-            document.getElementById(
-                "thinkingMessage"
-            );
-
-
-        if (element) {
-            element.remove();
-        }
-
-    }
-
-
-    /* ========================================================
-       SCROLL
-    ======================================================== */
-
-    function scrollToBottom() {
-
-        chatArea.scrollTo({
-            top:
-                chatArea.scrollHeight,
-
-            behavior:
-                "smooth"
-        });
-
-    }
-
-
-    /* ========================================================
-       SEND MESSAGE / GENERATE IMAGE
-    ======================================================== */
-
-    form.addEventListener(
-        "submit",
-        async function(event) {
-
-            event.preventDefault();
-
-
-            const question =
-                input.value.trim();
-
-
-            if (!question) {
-                return;
-            }
-
-
-            /*
-               Hide landing screen.
-            */
-
-            welcome.classList.add(
-                "hidden"
-            );
-
-
-            /*
-               Show user's request.
-            */
-
-            addUserMessage(
-                question
-            );
-
-
-            /*
-               Clear composer.
-            */
-
-            input.value = "";
-
-
-            /*
-               Disable input while processing.
-            */
-
-            input.disabled = true;
-
-
-            /* =================================================
-               IMAGE GENERATION
-            ================================================= */
-
-            if (
-                currentAction ===
-                "image"
-            ) {
-
-                addThinkingMessage(
-                    "Generating image..."
-                );
-
-
-                try {
-
-                    const response =
-                        await fetch(
-                            "/api/generate-image",
-                            {
-
-                                method:
-                                    "POST",
-
-                                headers: {
-
-                                    "Content-Type":
-                                        "application/json"
-
-                                },
-
-                                body:
-                                    JSON.stringify({
-
-                                        prompt:
-                                            question
-
-                                    })
-
-                            }
-                        );
-
-
-                    const data =
-                        await response.json();
-
-
-                    console.log(
-                        "Image response:",
-                        data
-                    );
-
-
-                    if (!response.ok) {
-
-                        throw new Error(
-                            data.detail ||
-                            "Image generation failed."
-                        );
-
-                    }
-
-
-                    removeThinkingMessage();
-
-
-                    /*
-                       Display generated image.
-                    */
-
-                    addImageMessage(
-                        data.image_url,
-                        data.download_url
-                    );
-
-                }
-
-                catch(error) {
-
-                    console.error(
-                        "IMAGE ERROR:",
-                        error
-                    );
-
-
-                    removeThinkingMessage();
-
-
-                    addAssistantMessage(
-                        "Image generation failed: " +
-                        error.message
-                    );
-
-                }
-
-
-                finally {
-
-                    input.disabled =
-                        false;
-
-                    currentAction =
-                        null;
-
-
-                    /*
-                       Return to the
-                       selected normal mode.
-                    */
+    modeDot.style.background =
+        "var(--purple)";
+
+    modeDot.style.boxShadow =
+        "0 0 8px rgba(181,108,255,.6)";
+
+    input.placeholder =
+        "Describe the image you want...";
+}
+
+
+/* =========================================================
+   MODE BUTTONS
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        ".mode-menu [data-mode]"
+    )
+    .forEach(
+        function(button) {
+
+            button.addEventListener(
+                "click",
+                function() {
 
                     setMode(
-                        currentMode
+                        button.dataset.mode
                     );
 
+                    closeMenus();
 
                     input.focus();
-
                 }
+            );
+        }
+    );
 
 
-                return;
+/* =========================================================
+   GENERATE IMAGE
+   ========================================================= */
 
+generateImageBtn.addEventListener(
+    "click",
+    function() {
+
+        setImageMode();
+
+        closeMenus();
+
+        input.focus();
+    }
+);
+
+
+/* =========================================================
+   TEXTBOOK MODE
+   ========================================================= */
+
+focusBtn.addEventListener(
+    "click",
+    function() {
+
+        setMode("textbook");
+
+        closeMenus();
+
+        input.focus();
+    }
+);
+
+
+/* =========================================================
+   UPLOAD TEXTBOOK
+   ========================================================= */
+
+uploadBtn.addEventListener(
+    "click",
+    function() {
+
+        fileInput.click();
+    }
+);
+
+
+fileInput.addEventListener(
+    "change",
+    async function() {
+
+        if (
+            !fileInput.files.length
+        ) {
+            return;
+        }
+
+
+        const file =
+            fileInput.files[0];
+
+
+        setMode("textbook");
+
+
+        input.disabled =
+            true;
+
+        input.value =
+            "";
+
+        input.placeholder =
+            "Uploading textbook...";
+
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "file",
+            file
+        );
+
+        formData.append(
+            "class_name",
+            "7"
+        );
+
+        formData.append(
+            "subject",
+            "Science"
+        );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_URL}/api/upload-textbook`,
+                    {
+                        method:
+                            "POST",
+
+                        body:
+                            formData
+                    }
+                );
+
+
+            const rawText =
+                await response.text();
+
+
+            let data;
+
+            try {
+
+                data =
+                    JSON.parse(rawText);
+
+            }
+            catch {
+
+                throw new Error(
+                    `Server returned non-JSON data (${response.status}).`
+                );
             }
 
 
-            /* =================================================
-               NORMAL AI REQUEST
-            ================================================= */
+            if (!response.ok) {
 
-            addThinkingMessage();
+                throw new Error(
+                    data.detail ||
+                    data.error ||
+                    "Upload failed."
+                );
+            }
+
+
+            input.value =
+                "✓ Textbook uploaded";
+
+
+            setTimeout(
+                function() {
+
+                    input.value =
+                        "";
+
+                    input.placeholder =
+                        "Ask from your textbook";
+
+                },
+                1800
+            );
+
+        }
+        catch(error) {
+
+            console.error(
+                "UPLOAD ERROR:",
+                error
+            );
+
+
+            input.value =
+                "Upload failed";
+
+
+            setTimeout(
+                function() {
+
+                    input.value =
+                        "";
+
+                    input.placeholder =
+                        "Ask from your textbook";
+
+                },
+                2200
+            );
+        }
+        finally {
+
+            input.disabled =
+                false;
+
+            closeMenus();
+
+            input.focus();
+        }
+    }
+);
+
+
+/* =========================================================
+   USER MESSAGE
+   ========================================================= */
+
+function addUserMessage(
+    text
+) {
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+    message.className =
+        "message user-message";
+
+
+    const bubble =
+        document.createElement(
+            "div"
+        );
+
+    bubble.className =
+        "user-bubble";
+
+    bubble.textContent =
+        text;
+
+
+    message.appendChild(
+        bubble
+    );
+
+    chatContent.appendChild(
+        message
+    );
+
+
+    scrollToBottom();
+}
+
+
+/* =========================================================
+   ASSISTANT MESSAGE
+   ========================================================= */
+
+function addAssistantMessage(
+    text,
+    sources = []
+) {
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+    message.className =
+        "message assistant-message";
+
+
+    const answer =
+        document.createElement(
+            "div"
+        );
+
+    answer.className =
+        "assistant-text";
+
+    answer.textContent =
+        text;
+
+
+    message.appendChild(
+        answer
+    );
+
+
+    if (
+        sources &&
+        sources.length
+    ) {
+
+        const sourceBox =
+            document.createElement(
+                "div"
+            );
+
+        sourceBox.className =
+            "sources";
+
+
+        const sourceTitle =
+            document.createElement(
+                "div"
+            );
+
+        sourceTitle.className =
+            "sources-title";
+
+        sourceTitle.textContent =
+            "Textbook sources";
+
+
+        sourceBox.appendChild(
+            sourceTitle
+        );
+
+
+        sources.forEach(
+            function(source) {
+
+                const line =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                let sourceText =
+                    source.title ||
+                    "Approved textbook";
+
+
+                if (
+                    source.page
+                ) {
+
+                    sourceText +=
+                        " — page " +
+                        source.page;
+                }
+
+
+                line.textContent =
+                    sourceText;
+
+
+                sourceBox.appendChild(
+                    line
+                );
+            }
+        );
+
+
+        message.appendChild(
+            sourceBox
+        );
+    }
+
+
+    chatContent.appendChild(
+        message
+    );
+
+
+    scrollToBottom();
+}
+
+
+/* =========================================================
+   IMAGE MESSAGE
+   ========================================================= */
+
+function addImageMessage(
+    imageUrl,
+    downloadUrl
+) {
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+    message.className =
+        "message assistant-message";
+
+
+    const wrapper =
+        document.createElement(
+            "div"
+        );
+
+    wrapper.className =
+        "generated-image-wrap";
+
+
+    const image =
+        document.createElement(
+            "img"
+        );
+
+    image.className =
+        "generated-image";
+
+    image.src =
+        imageUrl;
+
+    image.alt =
+        "AI generated image";
+
+    image.loading =
+        "lazy";
+
+
+    const download =
+        document.createElement(
+            "a"
+        );
+
+    download.className =
+        "download-image";
+
+    download.href =
+        downloadUrl;
+
+    download.download =
+        "";
+
+    download.textContent =
+        "↓ Download image";
+
+
+    wrapper.appendChild(
+        image
+    );
+
+    wrapper.appendChild(
+        download
+    );
+
+    message.appendChild(
+        wrapper
+    );
+
+    chatContent.appendChild(
+        message
+    );
+
+
+    scrollToBottom();
+}
+
+
+/* =========================================================
+   THINKING MESSAGE
+   ========================================================= */
+
+function addThinkingMessage(
+    text =
+        "Thinking..."
+) {
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+    message.className =
+        "message assistant-message";
+
+    message.id =
+        "thinkingMessage";
+
+
+    const answer =
+        document.createElement(
+            "div"
+        );
+
+    answer.className =
+        "assistant-text thinking";
+
+    answer.textContent =
+        text;
+
+
+    message.appendChild(
+        answer
+    );
+
+    chatContent.appendChild(
+        message
+    );
+
+
+    scrollToBottom();
+}
+
+
+function removeThinkingMessage() {
+
+    const element =
+        document.getElementById(
+            "thinkingMessage"
+        );
+
+
+    if (element) {
+        element.remove();
+    }
+}
+
+
+/* =========================================================
+   SCROLL
+   ========================================================= */
+
+function scrollToBottom() {
+
+    chatArea.scrollTo({
+
+        top:
+            chatArea.scrollHeight,
+
+        behavior:
+            "smooth"
+    });
+}
+
+
+/* =========================================================
+   READ RESPONSE SAFELY
+   ========================================================= */
+
+async function readResponse(
+    response
+) {
+
+    const rawText =
+        await response.text();
+
+
+    console.log(
+        "HTTP status:",
+        response.status
+    );
+
+    console.log(
+        "Raw response:",
+        rawText
+    );
+
+
+    if (!response.ok) {
+
+        let detail =
+            rawText ||
+            `HTTP ${response.status}`;
+
+
+        try {
+
+            const errorData =
+                JSON.parse(rawText);
+
+            detail =
+                errorData.detail ||
+                errorData.error ||
+                detail;
+
+        }
+        catch {
+            /* Keep raw text. */
+        }
+
+
+        throw new Error(
+            detail
+        );
+    }
+
+
+    try {
+
+        return JSON.parse(
+            rawText
+        );
+
+    }
+    catch {
+
+        throw new Error(
+            "Backend returned an invalid or empty JSON response."
+        );
+    }
+}
+
+
+/* =========================================================
+   SUBMIT
+   ========================================================= */
+
+form.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const question =
+            input.value.trim();
+
+
+        if (!question) {
+            return;
+        }
+
+
+        welcome.classList.add(
+            "hidden"
+        );
+
+
+        addUserMessage(
+            question
+        );
+
+
+        input.value =
+            "";
+
+        input.disabled =
+            true;
+
+
+        /* =================================================
+           IMAGE GENERATION
+        ================================================= */
+
+        if (
+            currentAction ===
+            "image"
+        ) {
+
+            addThinkingMessage(
+                "Generating image..."
+            );
 
 
             try {
 
-                let requestBody;
-
-
-                /*
-                   TEXTBOOK
-                */
-
-                if (
-                    currentMode ===
-                    "textbook"
-                ) {
-
-                    requestBody = {
-
-                        question:
-                            question,
-
-                        mode:
-                            "textbook",
-
-                        class_name:
-                            "7",
-
-                        subject:
-                            "Science"
-
-                    };
-
-                }
-
-
-                /*
-                   GENERAL
-                */
-
-                else {
-
-                    requestBody = {
-
-                        question:
-                            question,
-
-                        mode:
-                            "general"
-
-                    };
-
-                }
-
-
-                console.log(
-                    "Sending:",
-                    requestBody
-                );
-
-
                 const response =
                     await fetch(
-                        "/api/ask",
+                        `${API_URL}/api/generate-image`,
                         {
-
                             method:
                                 "POST",
 
                             headers: {
-
                                 "Content-Type":
                                     "application/json"
-
                             },
 
                             body:
-                                JSON.stringify(
-                                    requestBody
-                                )
-
+                                JSON.stringify({
+                                    prompt:
+                                        question
+                                })
                         }
                     );
 
 
                 const data =
-                    await response.json();
-
-
-                console.log(
-                    "AI response:",
-                    data
-                );
-
-
-                if (!response.ok) {
-
-                    throw new Error(
-                        data.detail ||
-                        "AI request failed"
+                    await readResponse(
+                        response
                     );
-
-                }
 
 
                 removeThinkingMessage();
 
 
-                addAssistantMessage(
-                    data.answer ||
-                    "I couldn't get a response.",
+                const imageUrl =
+                    `${API_URL}${data.image_url}`;
 
-                    data.sources ||
-                    []
+                const downloadUrl =
+                    `${API_URL}${data.download_url}`;
+
+
+                addImageMessage(
+                    imageUrl,
+                    downloadUrl
                 );
 
             }
-
-
             catch(error) {
 
                 console.error(
-                    "AI ERROR:",
+                    "IMAGE ERROR:",
                     error
                 );
 
@@ -2051,71 +2112,198 @@
 
 
                 addAssistantMessage(
-                    "Something went wrong: " +
+                    "Image generation failed: " +
                     error.message
                 );
-
             }
 
 
-            finally {
+            currentAction =
+                null;
 
-                input.disabled =
-                    false;
+            setMode(
+                currentMode
+            );
 
-                input.placeholder =
-                    currentMode ===
-                    "textbook"
+            input.disabled =
+                false;
 
-                        ? "Ask from your textbook"
+            input.focus();
 
-                        : "Ask anything";
-
-                input.focus();
-
-            }
-
+            return;
         }
-    );
 
 
-    /* ========================================================
-       ENTER KEY
-    ======================================================== */
+        /* =================================================
+           NORMAL AI
+        ================================================= */
 
-    input.addEventListener(
-        "keydown",
-        function(event) {
+        addThinkingMessage();
+
+
+        try {
+
+            let requestBody;
+
 
             if (
-                event.key ===
-                "Enter"
+                currentMode ===
+                "textbook"
             ) {
 
-                event.preventDefault();
+                requestBody = {
 
-                form.requestSubmit();
+                    question:
+                        question,
+
+                    mode:
+                        "textbook",
+
+                    class_name:
+                        "7",
+
+                    subject:
+                        "Science"
+                };
 
             }
+            else {
 
+                requestBody = {
+
+                    question:
+                        question,
+
+                    mode:
+                        "general"
+                };
+            }
+
+
+            console.log(
+                "Sending:",
+                requestBody
+            );
+
+
+            const response =
+                await fetch(
+                    `${API_URL}/api/ask`,
+                    {
+                        method:
+                            "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body:
+                            JSON.stringify(
+                                requestBody
+                            )
+                    }
+                );
+
+
+            const data =
+                await readResponse(
+                    response
+                );
+
+
+            removeThinkingMessage();
+
+
+            addAssistantMessage(
+                data.answer ||
+                "I couldn't get a response.",
+
+                data.sources ||
+                []
+            );
+
+        }
+        catch(error) {
+
+            console.error(
+                "AI ERROR:",
+                error
+            );
+
+
+            removeThinkingMessage();
+
+
+            addAssistantMessage(
+                "Something went wrong: " +
+                error.message
+            );
+        }
+        finally {
+
+            input.disabled =
+                false;
+
+            input.placeholder =
+                currentMode ===
+                "textbook"
+
+                    ? "Ask from your textbook"
+
+                    : "Ask anything";
+
+            input.focus();
+        }
+    }
+);
+
+
+/* =========================================================
+   ENTER
+   ========================================================= */
+
+input.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key ===
+            "Enter"
+        ) {
+
+            event.preventDefault();
+
+            form.requestSubmit();
+        }
+    }
+);
+
+
+/* =========================================================
+   MIC
+   ========================================================= */
+
+document
+    .getElementById("micBtn")
+    .addEventListener(
+        "click",
+        function() {
+
+            input.focus();
         }
     );
 
 
-    /* ========================================================
-       MIC
-    ======================================================== */
+/* =========================================================
+   INITIAL MODE
+   ========================================================= */
 
-    document
-        .getElementById("micBtn")
-        .addEventListener(
-            "click",
-            function() {
+setMode(
+    "textbook"
+);
 
-                input.focus();
-
-            }
-        );
+input.focus();
 
 </script>
 
